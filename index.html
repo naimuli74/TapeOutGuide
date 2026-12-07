@@ -36,12 +36,11 @@
 
   /* ---------- top nav ---------- */
   .topbar{position:sticky;top:0;z-index:50;background:rgba(6,6,7,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
-  .topbar .wrap{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-top:10px;padding-bottom:10px}
-  .topbar nav{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
-  .topbar nav::-webkit-scrollbar{display:none}
-  .brand{font-family:var(--display);font-weight:800;font-size:1rem;letter-spacing:-.01em;color:var(--text);white-space:nowrap;margin-right:16px}
+  .topbar .wrap{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .topbar nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;flex:1 1 100%;order:3;min-width:0;overflow:visible;padding-top:2px}
+  .brand{font-family:var(--display);font-weight:800;font-size:1rem;letter-spacing:-.01em;color:var(--text);white-space:nowrap;margin-right:8px;order:1}
   .brand b{color:var(--gold);font-weight:800}
-  .navlink{white-space:nowrap;color:var(--muted);font-size:.9rem;font-weight:500;padding:8px 14px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center;transition:color .25s,background .25s}
+  .navlink{white-space:nowrap;color:var(--muted);font-size:.88rem;font-weight:500;padding:7px 11px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center;transition:color .25s,background .25s}
   .navlink:hover{color:var(--text);text-decoration:none;background:rgba(246,241,230,.06)}
   .navlink.active{background:var(--gold);color:var(--ink);font-weight:700}
   .navlink.active:hover{color:var(--ink);background:var(--gold)}
@@ -93,7 +92,7 @@
   @media(max-width:560px){.featured-btn{width:100%;justify-content:center}}
 
   /* ---------- sections ---------- */
-  section{padding:88px 0 10px;scroll-margin-top:84px}
+  section{padding:88px 0 10px;scroll-margin-top:132px}
   .sec-head{margin-bottom:36px}
   .sec-head h2{font-family:var(--display);font-size:clamp(2rem,4.6vw,3.05rem);font-weight:800;letter-spacing:-.022em;margin:0 0 12px;line-height:1.05}
   .sec-head h2::after{content:"";display:block;width:54px;height:3px;border-radius:2px;background:var(--gold);margin-top:18px}
@@ -352,13 +351,17 @@
   .backlink:hover{border-color:var(--gold-dim);text-decoration:none;color:var(--gold);transform:translateY(-1px)}
   .menubtn{display:none;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 16px;min-height:38px;font-weight:600;cursor:pointer;white-space:nowrap;flex:none}
   @media(max-width:860px){
-    .menubtn{display:inline-flex;align-items:center;order:2;margin-left:auto}
+    .menubtn{display:inline-flex;align-items:center;order:2;margin-left:0}
     .topbar .wrap{flex-wrap:wrap}
-    .brand{order:1}
-    .controls{order:3;width:100%}
-    .topbar nav{display:none;order:4;width:100%;flex:none;flex-direction:column;align-items:stretch;gap:2px;padding-top:8px;overflow-x:visible}
+    .brand{order:1;margin-right:auto}
+    .controls{order:3;width:100%;margin-left:0}
+    .topbar nav{display:none;order:4;width:100%;flex:none;flex-direction:column;align-items:stretch;gap:2px;padding-top:8px;overflow:visible}
     .topbar nav.open{display:flex}
     .topbar .navlink{padding:10px 14px}
+  }
+  @media(max-width:480px){
+    .controls{gap:6px}
+    .segbtn{padding:7px 10px;font-size:.84rem}
   }
   /* overview preview cards */
   .prev-grid{display:grid;gap:16px}
@@ -420,7 +423,7 @@
   }
 
   /* ---------- light theme + controls ---------- */
-  .controls{display:flex;align-items:center;gap:8px;flex:none}
+  .controls{display:flex;align-items:center;gap:8px;flex:none;order:2;margin-left:auto;flex-wrap:wrap}
   .seg{display:flex;align-items:center;gap:2px;border:1px solid var(--gold-dim);background:var(--card);border-radius:999px;padding:3px;flex:none}
   .segbtn{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:999px;padding:7px 13px;min-height:34px;font-weight:600;font-size:.88rem;cursor:pointer;white-space:nowrap;transition:color .2s,background .2s}
   .segbtn:hover{color:var(--text)}
