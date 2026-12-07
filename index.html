@@ -301,10 +301,11 @@
   .bem-change{font-family:var(--mono);font-weight:600;font-size:.95rem;border:1px solid var(--line);border-radius:999px;padding:6px 13px;color:var(--muted);white-space:nowrap}
   .bem-change.up{color:var(--green);border-color:var(--green)}
   .bem-change.down{color:var(--red);border-color:var(--red)}
-  .bem-live-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 22px;margin-top:16px;border-top:1px solid var(--line-soft);padding-top:14px}
-  @media(min-width:760px){.bem-live-grid{grid-template-columns:repeat(4,1fr)}}
+  .bem-live-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 22px;margin-top:16px;border-top:1px solid var(--line-soft);padding-top:14px}
+  @media(min-width:760px){.bem-live-grid{grid-template-columns:repeat(3,1fr)}}
   .bem-stat span{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
   .bem-stat strong{font-size:1rem;color:var(--text);font-weight:700;overflow-wrap:anywhere}
+  .bem-date{display:block;font-family:var(--mono);font-size:.78rem;color:var(--faint);margin-top:2px;letter-spacing:0;text-transform:none}
   .bem-live-foot{margin:14px 0 0;font-size:.82rem;color:var(--faint)}
   .bem-live-err{margin:10px 0 0;font-size:.88rem;color:var(--red)}
 
@@ -805,9 +806,11 @@
       <div class="bem-stat"><span>Liquidity</span><strong id="bemLiq">—</strong></div>
       <div class="bem-stat"><span>Market cap</span><strong id="bemMcap">—</strong></div>
       <div class="bem-stat"><span>Pair</span><strong id="bemPairName">—</strong></div>
+      <div class="bem-stat"><span>All-time high · ATH</span><strong id="bemAth">$44.04</strong><div class="bem-date" id="bemAthDate">11 Oct 2026</div></div>
+      <div class="bem-stat"><span>All-time low · ATL</span><strong id="bemAtl">$5.90</strong><div class="bem-date" id="bemAtlDate">5 Dec 2026</div></div>
     </div>
     <p class="bem-live-err" id="bemError" style="display:none">Live price could not be loaded right now. You can check the pair on DexScreener instead, and tap Refresh to try again.</p>
-    <p class="bem-live-foot"><span id="bemUpdated">Last updated: —</span> · <a id="bemPairLink" href="https://dexscreener.com/bsc/0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695a" target="_blank" rel="noopener">View $BEM on DexScreener ↗</a> · Auto-refreshes every 60 seconds. Live price via DexScreener, the most liquid BSC pair. Not investment advice.</p>
+    <p class="bem-live-foot"><span id="bemUpdated">Last updated: —</span> · <a id="bemPairLink" href="https://dexscreener.com/bsc/0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695a" target="_blank" rel="noopener">View $BEM on DexScreener ↗</a> · Auto-refreshes every 60 seconds. Live price via DexScreener, the most liquid BSC pair. ATH &amp; ATL via <a href="https://www.coingecko.com/en/coins/bem-2" target="_blank" rel="noopener">CoinGecko ↗</a>. Not investment advice.</p>
   </div>
   <div class="tablewrap">
     <table class="data spec">
@@ -1357,6 +1360,42 @@ document.getElementById('copyContract').addEventListener('click',function(){
   if(btn) btn.addEventListener('click',load);
   load();
   setInterval(load,60000);
+})();
+
+/* =============== $BEM ATH / ATL (CoinGecko) =============== */
+(function(){
+  var athEl=document.getElementById('bemAth'), athDateEl=document.getElementById('bemAthDate'),
+      atlEl=document.getElementById('bemAtl'), atlDateEl=document.getElementById('bemAtlDate');
+  if(!athEl||!atlEl) return;
+  var API='https://api.coingecko.com/api/v3/coins/bem-2?localization=false&tickers=false&community_data=false&developer_data=false';
+  function fmtPrice(p){
+    if(p==null||isNaN(p)) return null;
+    var d = p<1 ? 6 : (p<10 ? 4 : 2);
+    return '$'+Number(p).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:d});
+  }
+  function fmtDate(iso){
+    if(!iso) return null;
+    var d=new Date(iso);
+    if(isNaN(d.getTime())) return null;
+    return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  }
+  fetch(API,{cache:'no-store'}).then(function(r){
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(function(data){
+    var md=data&&data.market_data;
+    if(!md) return;
+    var ath=md.ath&&md.ath.usd, atl=md.atl&&md.atl.usd;
+    var athDate=md.ath_date&&md.ath_date.usd, atlDate=md.atl_date&&md.atl_date.usd;
+    var athTxt=fmtPrice(ath), atlTxt=fmtPrice(atl);
+    if(athTxt) athEl.textContent=athTxt;
+    if(atlTxt) atlEl.textContent=atlTxt;
+    var athDateTxt=fmtDate(athDate), atlDateTxt=fmtDate(atlDate);
+    if(athDateTxt&&athDateEl) athDateEl.textContent=athDateTxt;
+    if(atlDateTxt&&atlDateEl) atlDateEl.textContent=atlDateTxt;
+  }).catch(function(){
+    /* Keep the verified fallback values already in the page: ATH $44.04 on 11 Oct 2026, ATL $5.90 on 5 Dec 2026 (CoinGecko, verified 2026-12-08). */
+  });
 })();
 
 /* =============== ecosystem directory =============== */
