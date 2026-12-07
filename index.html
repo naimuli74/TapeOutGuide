@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<noscript><style>.view{display:block!important}</style></noscript>
 <style>
   :root{
     --bg:#060607; --bg2:#0b0b0d; --card:#101114; --card2:#16171c;
@@ -447,6 +448,22 @@
   html[data-theme="light"] .fnote{background:rgba(245,183,62,.14)}
   html[data-theme="light"] table.truth tr.hl td{background:rgba(245,183,62,.28)}
   html[data-theme="light"] .btn.primary{box-shadow:0 12px 32px rgba(168,116,8,.28)}
+  /* hero caption always sits on a dark gradient/photo, so its links keep the bright dark-theme gold in light mode too */
+  html[data-theme="light"] .hero-caption a{color:#ffd98c}
+  html[data-theme="light"] .hero-caption a:hover{color:#fff}
+  /* halving chart labels follow the theme palette (pale gold on white was unreadable) */
+  .halving-chart .axis{stroke:var(--line)}
+  .halving-chart .val{fill:var(--gold2)}
+  .halving-chart .lab{fill:var(--muted)}
+  .halving-chart .note{fill:var(--faint)}
+  /* scrollbars and form controls follow the theme the reader picked, not only the OS setting */
+  html[data-theme="dark"]{color-scheme:dark}
+  html[data-theme="light"]{color-scheme:light}
+  /* print: never print scroll-reveal placeholders or the sticky bar */
+  @media print{
+    .rv{opacity:1!important;transform:none!important;transition:none!important}
+    .topbar{position:static}
+  }
 </style>
 </head>
 <body>
@@ -482,7 +499,7 @@
   </div>
 </header>
 
-<div class="view" data-view="home" id="view-home">
+<div class="view active" data-view="home" id="view-home">
 <!-- ================= HERO / OVERVIEW ================= -->
 <div class="hero" id="overview">
   <div class="wrap hero-inner">
@@ -763,23 +780,23 @@
     <div class="card">
       <span class="tag">Issuance schedule · by halving era</span>
       <h3>Half of all BEM is mined in Era 0</h3>
-      <svg viewBox="0 0 520 190" width="100%" style="height:auto;display:block" role="img" aria-label="Bar chart of BEM issued per halving era: Era 0 ten point five million, Era 1 five point two five million, Era 2 two point six two five million, Era 3 one point three one million, later eras the remainder">
+      <svg class="halving-chart" viewBox="0 0 520 190" width="100%" style="height:auto;display:block" role="img" aria-label="Bar chart of BEM issued per halving era: Era 0 ten point five million, Era 1 five point two five million, Era 2 two point six two five million, Era 3 one point three one million, later eras the remainder">
         <g font-family="IBM Plex Mono, monospace" font-size="11">
-          <line x1="70" y1="10" x2="70" y2="150" stroke="#2b2b30"/>
-          <line x1="70" y1="150" x2="505" y2="150" stroke="#2b2b30"/>
+          <line class="axis" x1="70" y1="10" x2="70" y2="150" stroke="#2b2b30"/>
+          <line class="axis" x1="70" y1="150" x2="505" y2="150" stroke="#2b2b30"/>
           <rect x="85" y="30" width="360" height="20" fill="#f5b73e"/>
-          <text x="452" y="45" fill="#ffd98c">10.50M</text>
-          <text x="10" y="45" fill="#b3ab9c">ERA 0</text>
+          <text class="val" x="452" y="45" fill="#ffd98c">10.50M</text>
+          <text class="lab" x="10" y="45" fill="#b3ab9c">ERA 0</text>
           <rect x="85" y="60" width="180" height="20" fill="#d99a26"/>
-          <text x="272" y="75" fill="#ffd98c">5.25M</text>
-          <text x="10" y="75" fill="#b3ab9c">ERA 1</text>
+          <text class="val" x="272" y="75" fill="#ffd98c">5.25M</text>
+          <text class="lab" x="10" y="75" fill="#b3ab9c">ERA 1</text>
           <rect x="85" y="90" width="90" height="20" fill="#a8741a"/>
-          <text x="182" y="105" fill="#ffd98c">2.625M</text>
-          <text x="10" y="105" fill="#b3ab9c">ERA 2</text>
+          <text class="val" x="182" y="105" fill="#ffd98c">2.625M</text>
+          <text class="lab" x="10" y="105" fill="#b3ab9c">ERA 2</text>
           <rect x="85" y="120" width="45" height="20" fill="#7d5514"/>
-          <text x="137" y="135" fill="#ffd98c">1.3125M</text>
-          <text x="10" y="135" fill="#b3ab9c">ERA 3</text>
-          <text x="70" y="172" fill="#6b7694">Each era ≈ 3.995 years · total across all eras = 21,000,000 BEM</text>
+          <text class="val" x="137" y="135" fill="#ffd98c">1.3125M</text>
+          <text class="lab" x="10" y="135" fill="#b3ab9c">ERA 3</text>
+          <text class="note" x="70" y="172" fill="#6b7694">Each era ≈ 3.995 years · total across all eras = 21,000,000 BEM</text>
         </g>
       </svg>
       <p>Derived from the published design: ~7,200 BEM/day at genesis, halving every 210,000 × 600 seconds. Era 0 alone issues 10.5M, half the supply, over roughly four years.</p>
@@ -1693,8 +1710,17 @@ document.getElementById('wallChips').addEventListener('click',function(e){
   var els=document.querySelectorAll('.sec-head,.card,.prev,.gal,.step,.layer,.proj,.game,.member,.gloss,.tl-item,.imgcard,.founder,.form-card,.sim,.bem-brand,.stat,#ecoGrid,#teamGroups,#glossGrid');
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  },{threshold:.06,rootMargin:'0px 0px -3% 0px'});
+  },{threshold:0,rootMargin:'0px 0px 8% 0px'});
   els.forEach(function(elm){ elm.classList.add('rv'); io.observe(elm); });
+  /* Safety net: when a routed page opens (menu tap or a shared #link), reveal its
+     blocks right away instead of leaving any of them waiting on scroll position. */
+  function revealActiveView(){
+    var act=document.querySelector('.view.active');
+    if(!act||act.getAttribute('data-view')==='home') return;
+    act.querySelectorAll('.rv').forEach(function(elm){ elm.classList.add('in'); io.unobserve(elm); });
+  }
+  window.addEventListener('hashchange',function(){ setTimeout(revealActiveView,60); });
+  setTimeout(revealActiveView,350);
 })();
 </script>
 
